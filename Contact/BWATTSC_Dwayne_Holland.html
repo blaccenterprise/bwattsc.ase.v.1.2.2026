@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BW@SC - Phantom Texting</title> <!-- Sets the title of the webpage displayed in the browser tab -->
+    <link rel="stylesheet" src="../blacc_body.css">
+<style>
+/* General reset to remove default padding and margins */
+*{
+  padding:0px;
+  margin:0px;
+}
+
+html {
+  height:100%; /* Ensures the height of the HTML element spans the viewport */
+}
+
+body{
+  background-color:#7c7e09; /* Sets the background color */
+  display: flex; /* Enables flexbox layout */
+  flex-direction:column; /* Arranges items in a column */
+  height:100%; /* Full viewport height */
+}
+
+/* Top bar styling for the chatbot header */
+.top div{
+  display:flex;
+  align-items:center; /* Centers content vertically */
+  background-color:#10416d; /* Header background color */
+  padding:10px;
+}
+
+/* User icon styling in the header */
+.usericon{
+  width:40px;
+  height:40px;
+  background-color:#7c7e09; /* Icon background color */
+  color:#ffffff; /* Text color */
+  border-radius:50%; /* Circular icon */
+  font-size:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0px;
+  margin-left:10px;
+  border:1px solid #7c7e09; /* Border color matching the background */
+  padding:3px;
+  font-weight:bold;
+}
+
+/* Scale down the icon when clicked */
+.usericon:active{
+  transform: scale(0.9);
+}
+
+/* Username text styling */
+.username{
+  margin-left:7px;
+  font-weight:bold;
+  color:#ffffff; /* White text for visibility */
+}
+
+/* Container for chat messages */
+.messagesdiv{
+  width:100%; /* Full width */
+  height:100%; /* Takes up remaining space */
+  overflow:scroll; /* Allows scrolling when messages overflow */
+  flex-grow:1; /* Expands to occupy available space */
+}
+
+/* Bottom input container styling */
+.bottom{
+  width:100%;
+  background-color:#7c7e09; /* Matches header color */
+  padding:13px 0px; /* Vertical padding */
+  display:flex;
+  justify-content:center; /* Centers input and button */
+}
+
+/* Text input styling */
+.inputtext{
+  float:left;
+  width:55%;
+  padding:12px 10px; /* Inner padding for readability */
+  border:none;
+  border-radius:15px; /* Rounded edges */
+  margin-right:15px; /* Spacing from the send button */
+  outline:none;
+  background-color:#10416d; /* Background matches main body */
+  color:#ffffff; /* Text color */
+}
+
+/* Send button styling */
+.send{
+  padding:12px 15px;
+  background-color:#10416d;
+  border:none;
+  border-radius:16px;
+  color:#ffffff; /* Text color */
+}
+
+/* Animation effect for the send button */
+.send:active{
+  transform: scale(1.1);
+}
+
+/* Styling for user messages (sent by the user) */
+.receiver-container{
+  border-radius: 10px 10px 0px 10px; /* Rounded edges with a different shape on the left */
+  background-color:#10416d; /* Background for user messages */
+  color: #fff; /* White text */
+  padding: 10px;
+  max-width: 50vw; /* Limits message width to 50% of the viewport */
+  float: right; /* Aligns to the right */
+  margin: 2px 5px 2px 50vw; /* Spacing for positioning */
+  font-family: calibri; /* Font for messages */
+  word-wrap: break-word; /* Ensures text wraps within the box */
+}
+
+/* Styling for bot responses */
+.receiver-container2{
+  border-radius: 10px 10px 10px 0px; /* Rounded edges with a different shape on the right */
+  background-color:#7c7e09; /* Background for bot messages */
+  color: #fff;
+  padding: 10px;
+  max-width: 50vw;
+  float: left; /* Aligns to the left */
+  margin: 2px 50vw 2px 5px;
+  font-family: calibri;
+  word-wrap: break-word;
+}
+
+/* Initial text prompt styling */
+.starttext{
+  width:70%; /* Width for the prompt */
+  color:#ffffff; /* Neutral text color */
+  padding:10px 15%; /* Centering by padding */
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<!-- Top section of the chat window -->
+<div class="top">
+  <div>
+    <p class="usericon" >BW@SC</p> <!-- User icon with "C" -->
+    <p class="username" style="margin-left: 120px;">Phantom Texting<br><small><span id="spanonline" >Online</span></small></p> <!-- App name and status -->
+         <a   style="margin-left: 120px;" onclick="window.close()"> <svg  class="usericon" width="30px"   hieght="20px"  id="right-to-bracket" viewBox="0 0 512 512">
+<path fill="currentColor" d="M345 273c9.4-9.4 9.4-24.6 0-33.9L201 95c-6.9-6.9-17.2-8.9-26.2-5.2S160 102.3 160 112l0 80-112 0c-26.5 0-48 21.5-48 48l0 32c0 26.5 21.5 48 48 48l112 0 0 80c0 9.7 5.8 18.5 14.8 22.2s19.3 1.7 26.2-5.2L345 273zm7 143c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0c53 0 96-43 96-96l0-256c0-53-43-96-96-96l-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0c17.7 0 32 14.3 32 32l0 256c0 17.7-14.3 32-32 32l-64 0z"/>
+</svg>                         </a>
+
+  </div>
+</div>
+
+<!-- Main chat messages container -->
+    
+<div id="messagesdivid" class="messagesdiv" >
+  <p class="starttext" align="center">Secured Chat Room</p>
+</div>
+
+    
+ <section  style="display: block;"  id="openmessagesteviecarpenter">
+        <h1>Stevie W. Carpenter's Chat Room</h1>
+
+                        <iframe src="https://docs.google.com/document/d/1_TXgKWomtoWSIEvyRDXibXgd_yNJwtCa25m0yk6x_q8/edit?usp=sharing" width="480px" height="600px">
+                            </iframe>
+
+     
+<!-- Input area for typing and sending messages -->
+<div class="bottom" align="center" >
+  <input type="text" class="inputtext" placeholder="Type your message..." id="message_box" >
+  <button class="send" onclick="send_text()">Send</button>
+</div>
+    <Script>
+        
+/* Function to handle sending messages */
+function send_text()
+{
+  var x = document.getElementById("message_box").value; /* Gets the text input */
+  if(x!="") /* Ensures the input is not empty */
+  {
+    var elem = document.createElement('div'); /* Creates a div for the user message */
+    var text = document.createTextNode(x); /* Creates a text node with the user's input */
+    elem.appendChild(text); /* Adds the text node to the div */
+    elem.className = 'receiver-container'; /* Styles the div as a user message */
+    document.getElementById("messagesdivid").appendChild(elem); /* Adds the div to the chat window */
+    document.getElementById('message_box').value = ""; /* Clears the input box */
+    document.getElementById("messagesdivid").scrollTo(0,document.getElementById("messagesdivid").scrollHeight); /* Auto-scrolls to the latest message */
+    document.getElementById("spanonline").innerHTML = "Typing..."; /* Updates the status to "Typing" */
+    setTimeout(answer, 2000); /* Simulates typing delay */
+  }
+}
+        </script>
+<!--
+<script>
+/* Predefined answers for the chatbot */
+var answerlist = [ "Hello", "Okay", "I'm sorry. I don't understand.", "How are you?", "Thanks", "Good morning", "Good night", "Sorry", "Yes", "No", "I'm fine. How are you?" ]
+
+/* Function to handle sending messages */
+function send_text()
+{
+  var x = document.getElementById("message_box").value; /* Gets the text input */
+  if(x!="") /* Ensures the input is not empty */
+  {
+    var elem = document.createElement('div'); /* Creates a div for the user message */
+    var text = document.createTextNode(x); /* Creates a text node with the user's input */
+    elem.appendChild(text); /* Adds the text node to the div */
+    elem.className = 'receiver-container'; /* Styles the div as a user message */
+    document.getElementById("messagesdivid").appendChild(elem); /* Adds the div to the chat window */
+    document.getElementById('message_box').value = ""; /* Clears the input box */
+    document.getElementById("messagesdivid").scrollTo(0,document.getElementById("messagesdivid").scrollHeight); /* Auto-scrolls to the latest message */
+    document.getElementById("spanonline").innerHTML = "Typing..."; /* Updates the status to "Typing" */
+    setTimeout(answer, 2000); /* Simulates typing delay */
+  }
+}
+
+/* Function to generate a bot response */
+function answer()
+{
+  randomanswer = answerlist[Math.round(Math.random()*10)]; /* Randomly selects an answer */
+  var elem = document.createElement('div'); /* Creates a div for the bot response */
+  var text = document.createTextNode(randomanswer); /* Creates a text node with the answer */
+  elem.appendChild(text); /* Adds the text node to the div */
+  elem.className = 'receiver-container2'; /* Styles the div as a bot message */
+  document.getElementById("messagesdivid").appendChild(elem); /* Adds the div to the chat window */
+  document.getElementById("messagesdivid").scrollTo(0,document.getElementById("messagesdivid").scrollHeight); /* Auto-scrolls to the latest message */
+  document.getElementById("spanonline").innerHTML = "Online"; /* Updates the status to "Online" */
+}
+</script>
+    -->
+</body>
+</html>

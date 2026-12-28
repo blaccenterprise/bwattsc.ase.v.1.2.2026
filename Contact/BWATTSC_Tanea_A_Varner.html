@@ -1,0 +1,851 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>B.L.A.C.C. Messages - </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <style type="text/css">
+        body {
+            margin-top: 20px;
+            background: #eee;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+        .status-bar {
+            background: #fff;
+            border-radius: 3px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+            border-top: 3px solid #3c8dbc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .online-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #00a65a;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        .box {
+            position: relative;
+            border-radius: 3px;
+            background: #ffffff;
+            border-top: 3px solid #d2d6de;
+            margin-bottom: 20px;
+            width: 100%;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+            transition: all 0.25s ease;
+        }
+        .box.box-primary { border-top-color: #3c8dbc; }
+        .box.box-info { border-top-color: #00c0ef; }
+        .box.box-danger { border-top-color: #dd4b39; }
+        .box.box-warning { border-top-color: #f39c12; }
+        .box.box-success { border-top-color: #00a65a; }
+        .box.box-default { border-top-color: #d2d6de; }
+
+        .box.collapsed-box .box-body,
+        .box.collapsed-box .box-footer {
+            display: none;
+        }
+        .box-header:before, .box-body:before, .box-footer:before,
+        .box-header:after, .box-body:after, .box-footer:after {
+            content: " ";
+            display: table;
+        }
+        .box-header:after, .box-body:after, .box-footer:after {
+            clear: both;
+        }
+        .box-header {
+            color: #444;
+            display: block;
+            padding: 10px;
+            position: relative;
+        }
+        .box-header.with-border {
+            border-bottom: 1px solid #f4f4f4;
+        }
+        .collapsed-box .box-header.with-border {
+            border-bottom: none;
+        }
+        .box-header .box-title {
+            display: inline-block;
+            font-size: 16px;
+            margin: 0;
+            line-height: 1.2;
+            font-weight: 600;
+        }
+        .box-header > .box-tools {
+            position: absolute;
+            right: 8px;
+            top: 6px;
+        }
+        .btn-box-tool {
+            padding: 4px 6px;
+            font-size: 12px;
+            background: transparent;
+            color: #97a0b3;
+            border: none;
+            outline: none;
+        }
+        .btn-box-tool:hover, .btn-box-tool:focus {
+            color: #444;
+            background: transparent;
+            outline: none;
+        }
+        .bg-light-blue { background-color: #3c8dbc !important; color: #fff; }
+        .bg-green { background-color: #00a65a !important; color: #fff; }
+        .bg-yellow { background-color: #f39c12 !important; color: #fff; }
+        .bg-red { background-color: #dd4b39 !important; color: #fff; }
+
+        .box-body {
+            padding: 10px;
+        }
+        .box-footer {
+            border-top: 1px solid #f4f4f4;
+            padding: 10px;
+            background-color: #fff;
+        }
+        .direct-chat .box-body {
+            position: relative;
+            overflow-x: hidden;
+            padding: 0;
+        }
+        .direct-chat-messages {
+            padding: 10px;
+            height: 250px;
+            overflow-y: auto;
+            transition: transform .4s ease-in-out;
+        }
+        .direct-chat-msg {
+            margin-bottom: 10px;
+        }
+        .direct-chat-msg:before, .direct-chat-msg:after {
+            content: " ";
+            display: table;
+        }
+        .direct-chat-msg:after {
+            clear: both;
+        }
+        .direct-chat-text {
+            border-radius: 5px;
+            position: relative;
+            padding: 6px 10px;
+            background: #d2d6de;
+            border: 1px solid #d2d6de;
+            margin: 5px 0 0 50px;
+            color: #444;
+            word-wrap: break-word;
+        }
+        .direct-chat-text:after, .direct-chat-text:before {
+            position: absolute;
+            right: 100%;
+            top: 15px;
+            border: solid transparent;
+            border-right-color: #d2d6de;
+            content: ' ';
+            height: 0;
+            width: 0;
+            pointer-events: none;
+        }
+        .direct-chat-text:after {
+            border-width: 5px;
+            margin-top: -5px;
+        }
+        .direct-chat-text:before {
+            border-width: 6px;
+            margin-top: -6px;
+        }
+        .right .direct-chat-text {
+            margin-right: 50px;
+            margin-left: 0;
+        }
+        .right .direct-chat-text:after, .right .direct-chat-text:before {
+            right: auto;
+            left: 100%;
+            border-right-color: transparent;
+            border-left-color: #d2d6de;
+        }
+        .direct-chat-img {
+            border-radius: 50%;
+            float: left;
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+        }
+        .right .direct-chat-img {
+            float: right;
+        }
+        .direct-chat-info {
+            display: block;
+            margin-bottom: 2px;
+            font-size: 11px;
+        }
+        .direct-chat-name { font-weight: 600; }
+        .direct-chat-timestamp { color: #999; }
+
+        .direct-chat-contacts-open .direct-chat-contacts {
+            transform: translate(0, 0);
+        }
+        .direct-chat-contacts {
+            transform: translate(101%, 0);
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            height: 250px;
+            width: 100%;
+            background: #222d32;
+            color: #fff;
+            overflow-y: auto;
+            transition: transform .4s ease-in-out;
+            z-index: 10;
+        }
+        .contacts-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .contacts-list > li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px;
+        }
+        .contacts-list > li > a {
+            display: block;
+            text-decoration: none;
+        }
+        .contacts-list > li:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .contacts-list-img {
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            float: left;
+        }
+        .contacts-list-info {
+            margin-left: 45px;
+            color: #fff;
+        }
+        .contacts-list-name { font-weight: 600; font-size: 13px; display: block; }
+        .contacts-list-date { color: #aaa; font-weight: normal; font-size: 11px; }
+        .contacts-list-msg { color: #bbb; font-size: 12px; display: block; }
+
+        /* Color Themes */
+        .direct-chat-danger .right > .direct-chat-text { background: #dd4b39; border-color: #dd4b39; color: #fff; }
+        .direct-chat-danger .right > .direct-chat-text:after, .direct-chat-danger .right > .direct-chat-text:before { border-left-color: #dd4b39; }
+        .direct-chat-primary .right > .direct-chat-text { background: #3c8dbc; border-color: #3c8dbc; color: #fff; }
+        .direct-chat-primary .right > .direct-chat-text:after, .direct-chat-primary .right > .direct-chat-text:before { border-left-color: #3c8dbc; }
+        .direct-chat-warning .right > .direct-chat-text { background: #f39c12; border-color: #f39c12; color: #fff; }
+        .direct-chat-warning .right > .direct-chat-text:after, .direct-chat-warning .right > .direct-chat-text:before { border-left-color: #f39c12; }
+        .direct-chat-success .right > .direct-chat-text { background: #00a65a; border-color: #00a65a; color: #fff; }
+        .direct-chat-success .right > .direct-chat-text:after, .direct-chat-success .right > .direct-chat-text:before { border-left-color: #00a65a; }
+
+        .restore-bar {
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Live Session Info Bar -->
+    <div class="status-bar">
+        <div>
+            <span class="online-dot"></span>
+            <span class="text-muted">Chatting in these windows syncs in real time between users (even across two open browser tabs!).</span>
+        </div>
+        <div>
+        </div>
+    </div>
+
+    <div class="row" id="chat-container">
+        <!-- CHAT 1: PRIMARY (Liam Carter) -->
+        <div class="col-md-3 col-sm-6 chat-col" data-chat-id="chat-primary">
+            <div class="box box-primary direct-chat direct-chat-primary" data-theme="primary" data-sender="BWATTSC_Tanea_Varner" data-partner="Maya Lin" data-room="room-4" data-avatar="https://ui-avatars.com/api/?name=Liam+Carter&background=3c8dbc&color=fff" data-partner-avatar="https://ui-avatars.com/api/?name=Maya+Lin&background=222d32&color=fff">
+                <div class="box-header with-border">
+                    <h3 class="box-title"><span class="online-dot"></span>BW@SC - Tanea A. Varner</h3>
+                    <div class="box-tools pull-right">
+                        <span data-toggle="tooltip" title="0 New Messages" class="badge bg-light-blue msg-badge">0</span>
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Minimize">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="chat-pane-toggle" data-toggle="tooltip" title="Contacts">
+                            <i class="fa fa-comments"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove" data-toggle="tooltip" title="Close">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div class="direct-chat-messages">
+                        <div class="direct-chat-msg">
+                            <div class="direct-chat-info clearfix">
+                                <span class="direct-chat-name pull-left"></span>
+                                <span class="direct-chat-timestamp pull-right"></span>
+                            </div>
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="BWATTSC_Tanea_Varner">
+                            <div class="direct-chat-text">...</div>
+                        </div>
+                        <div class="direct-chat-msg right">
+                            <div class="direct-chat-info clearfix">
+                                <span class="direct-chat-name pull-right">Tanea  A. Varner</span>
+                                <span class="direct-chat-timestamp pull-left">...</span>
+                            </div>
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="BWATTSC_Tanea_Varner">
+                            <div class="direct-chat-text">...</div>
+                        </div>
+                    </div>
+                    <div class="direct-chat-contacts">
+                        <ul class="contacts-list">
+                            <li>
+                                <a onclick="getElementById('steviecarpenter').style.display='block'" class="switch-contact" data-name="Stevie Carpenter" data-room="room-4#BWATTSC_Tanea_Varnersteviecarpenter" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">Stevie W. Carpenter<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 1</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Val_Moore').style.display='block'" class="switch-contact" data-name="BWATTSC_Val_Moore" data-room="room-7#BWATTSC_Val_Mooretaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Val_Moore<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 7</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Trina_Payne').style.display='block'" class="switch-contact" data-name="BWATTSC_Trina_Payne" data-room="room-8#BWATTSC_Trina_Paynetaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Trina_Payne<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 8</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Teddy_Berlin').style.display='block'" class="switch-contact" data-name="BWATTSC_Teddy_Berlin" data-room="room-10#BWATTSC_Teddy_Berlintaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Teddy_Berlin<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 10</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Shy_Thomas').style.display='block'" class="switch-contact" data-name="BWATTSC_Shy_Thomas" data-room="room-12#BWATTSC_Shy_Thomastaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Shy_Thomas<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 12</span>
+                                    </div>
+                                </a>
+                            </li>
+                           
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Paris_Evans').style.display='block'" class="switch-contact" data-name="BWATTSC_Paris_Evans" data-room="room-19#BWATTSC_Paris_Evanstaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Paris_Evans<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 19</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_MC_Mixson').style.display='block'" class="switch-contact" data-name="BWATTSC_MC_Mixson" data-room="room-22#BWATTSC_MC_Mixsontaneavarner" data-avatar="https://ui-avatars.com/api/?name=Maya+Lin&background=222d32&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_MC_Mixson <small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Paired in Room 22</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Klaus_Oelgardt').style.display='block'" class="switch-contact" data-name="BWATTSC_Klaus_Oelgardt" data-room="room-27#BWATTSC_Klaus_Oelgardttaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Klaus_Oelgardt<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 27</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Kiki_Fields').style.display='block'" class="switch-contact" data-name="BWATTSC_Kiki_Fields" data-room="room-29#BWATTSC_Kiki_Fieldstaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Kiki_Fields<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 29</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Katherine_Vaughn').style.display='block'" class="switch-contact" data-name="BWATTSC_Katherine_Vaughn" data-room="room-33#BWATTSC_Katherine_Vaughntaneavarner" data-avatar="https://ui-avatars.com/api/?name=Noah+Brooks&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Katherine_Vaughn<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 33</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Joseph_Niblett').style.display='block'" class="switch-contact" data-name="BWATTSC_Joseph_Niblett" data-room="room-37#BWATTSC_Joseph_Nibletttaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Joseph_Niblett<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 37</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Jordan_Payne').style.display='block'" class="switch-contact" data-name="BWATTSC_Jordan_Payne" data-room="room-38#BWATTSC_Jordan_Paynetaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Jordan_Payne<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 38</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Jauteanna_Shoe').style.display='block'" class="switch-contact" data-name="BWATTSC_Jauteanna_Shoe" data-room="room-41#BWATTSC_Jauteanna_Shoetaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Jauteanna_Shoe<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 41</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Fezz_Wakeen').style.display='block'" class="switch-contact" data-name="BWATTSC_Fezz_Wakeen" data-room="room-43#BWATTSC_Fezz_Wakeentaneavarner" data-avatar="https://ui-avatars.com/api/?name=Noah+Brooks&background=f39c12&ctrinapayneolor=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Fezz_Wakeen<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 43</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Emerald_Skai').style.display='block'" class="switch-contact" data-name="BWATTSC_Emerald_Skai" data-room="room-45#BWATTSC_Emerald_Skaitaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Emerald_Skai<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 45</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Elijah_King').style.display='block'" class="switch-contact" data-name="BWATTSC_Elijah_King" data-room="room-47#BWATTSC_Elijah_Kingtaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Elijah_King<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 47</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Dwayne_Holland').style.display='block'" class="switch-contact" data-name="BWATTSC_Dwayne_Holland" data-room="room-48#BWATTSC_Dwayne_Hollandtaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Dwayne_Holland<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 48</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Dennise_Cook').style.display='block'" class="switch-contact" data-name="BWATTSC_Dennise_Cook" data-room="room-51#BWATTSC_Dennise_Cooktaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Dennise_Cook<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 51</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Demoise_Payne').style.display='block'" class="switch-contact" data-name="BWATTSC_Demoise_Payne" data-room="room-52#BWATTSC_Demoise_Paynetaneavarner" data-avatar="https://ui-avatars.com/api/?name=Maya+Lin&background=222d32&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Demoise_Payne<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Paired in Room 52</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Dede_Johnson').style.display='block'" class="switch-contact" data-name="BWATTSC_Dede_Johnson" data-room="room-53#BWATTSC_Dede_Johnsontaneavarner" data-avatar="https://ui-avatars.com/api/?name=Noah+Brooks&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Dede_Johnson<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 53</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_David_Bush').style.display='block'" class="switch-contact" data-name="BWATTSC_David_Bush" data-room="room-54#BWATTSC_David_Bushtaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_David_Bush<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 54</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Daniel_Dunn_Jocelyn_Shields').style.display='block'" class="switch-contact" data-name="BWATTSC_Daniel_Dunn_Jocelyn_Shields" data-room="room-56#BWATTSC_Daniel_Dunn_Jocelyn_Shieldstaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Daniel_Dunn_Jocelyn_Shields<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 56</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Chubby_Rock').style.display='block'" class="switch-contact" data-name="BWATTSC_Chubby_Rock" data-room="room-57#BWATTSC_Chubby_Rocktaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Chubby_Rock<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 57</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Anthony_Oelgardt').style.display='block'" class="switch-contact" data-name="BWATTSC_Anthony_Oelgardt" data-room="room-62#BWATTSC_Anthony_Oelgardttaneavarner" data-avatar="https://ui-avatars.com/api/?name=Maya+Lin&background=222d32&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Anthony_Oelgardt<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Paired in Room 62</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Andre_Saunders').style.display='block'" class="switch-contact" data-name="BWATTSC_Andre_Saunders" data-room="room-64#BWATTSC_Andre_Saunderstaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Andre_Saunders<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 64</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Amber_Davis').style.display='block'" class="switch-contact" data-name="BWATTSC_Amber_Davis" data-room="room-65#BWATTSC_Amber_Davistaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Amber_Davis<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 65</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a onclick="getElementById('BWATTSC_Abigail_Vaughn').style.display='block'" class="switch-contact" data-name="BWATTSC_Abigail_Vaughn" data-room="room-67#BWATTSC_Abigail_Vaughntaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=f39c12&color=fff">
+                            <img class="direct-chat-img" src="../ASE_ICON.jpg" alt="##">
+                                    <div class="contacts-list-info">
+                                        <span class="contacts-list-name">BWATTSC_Abigail_Vaughn<small class="contacts-list-date pull-right">Online</small></span>
+                                        <span class="contacts-list-msg">Switch to Room 67</span>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box-footer">
+                    <form class="chat-form" action="#" method="post">
+                        <div class="input-group">
+                            <input type="text" name="message" placeholder="Type your message Tanea A. Varner" class="form-control chat-input" autocomplete="off">
+                            <span class="input-group-btn">
+                                <button type="submit" class="btn btn-primary btn-flat">Send</button>
+                            </span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+
+
+        
+
+
+        
+
+        <!-- CHAT 5: DANGER (Tanea  Varner - Paired with Noah in room-2) -->
+        <div class="col-md-3 col-sm-6 chat-col" data-chat-id="chat-danger" style="display: none;" id="steviecarpenter">
+            <div class="box box-danger direct-chat direct-chat-danger" data-theme="danger" data-sender="BWATTSC_Tanea_Varner" data-partner="Stevie Carpenter" data-room="room-4#BWATTSC_Tanea_Varnersteviecarpenter" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=dd4b39&color=fff" data-partner-avatar="https://ui-avatars.com/api/?name=Noah+Brooks&background=f39c12&color=fff">
+                <div class="box-header with-border">
+                    <h3 class="box-title"><span class="online-dot"></span>Stevie W. Carpenter</h3>
+                    <div class="box-tools pull-right">
+                        <span data-toggle="tooltip" title="0 New Messages" class="badge bg-red msg-badge">0</span>
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Minimize">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="chat-pane-toggle" data-toggle="tooltip" title="Contacts">
+                            <i class="fa fa-comments"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove" data-toggle="tooltip" title="Close">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div class="direct-chat-messages">
+                        <div class="direct-chat-msg right">
+                            <div class="direct-chat-info clearfix">
+                                <span class="direct-chat-name pull-right">Stevie W. Carpenter</span>
+                                <span class="direct-chat-timestamp pull-left">...</span>
+                            </div>
+                            <img class="direct-chat-img" src="https://ui-avatars.com/api/?name=Elena+Patel&background=dd4b39&color=fff" alt="Elena Patel">
+                            <div class="direct-chat-text">...</div>
+                        </div>
+                    </div>
+                    
+                
+                </div>
+                
+            </div>
+        </div>
+
+
+        
+        
+
+        <!-- CHAT 5: DANGER (Tanea  Varner - Paired with Noah in room-2) -->
+        <div class="col-md-3 col-sm-6 chat-col" data-chat-id="chat-danger" style="display: block;" id="taneavarner">
+            <div class="box box-danger direct-chat direct-chat-danger" data-theme="danger" data-sender="BWATTSC_Tanea_Varner" data-partner="BWATTSC_Tanea_Varner" data-room="room-4#taneavarnertaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=dd4b39&color=fff" data-partner-avatar="https://ui-avatars.com/api/?name=Noah+Brooks&background=f39c12&color=fff">
+                <div class="box-header with-border">
+                    <h3 class="box-title"><span class="online-dot"></span>Tanea A. Varner</h3>
+                    <div class="box-tools pull-right">
+                        <span data-toggle="tooltip" title="0 New Messages" class="badge bg-red msg-badge">0</span>
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Minimize">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="chat-pane-toggle" data-toggle="tooltip" title="Contacts">
+                            <i class="fa fa-comments"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove" data-toggle="tooltip" title="Close">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div class="direct-chat-messages">
+                        <div class="direct-chat-msg right">
+                            <div class="direct-chat-info clearfix">
+                                <span class="direct-chat-name pull-right">Tanea A. Varner</span>
+                                <span class="direct-chat-timestamp pull-left">...</span>
+                            </div>
+                            <img class="direct-chat-img" src="https://ui-avatars.com/api/?name=Elena+Patel&background=dd4b39&color=fff" alt="Elena Patel">
+                            <div class="direct-chat-text">...</div>
+                        </div>
+                    </div>
+                    
+                
+                </div>
+                
+            </div>
+        </div>
+
+
+        
+
+        <!-- CHAT 5: DANGER (Tanea  Varner - Paired with Noah in room-2) -->
+        <div class="col-md-3 col-sm-6 chat-col" data-chat-id="chat-danger" style="display: none;" id="BWATTSC_Trina_Payne">
+            <div class="box box-danger direct-chat direct-chat-danger" data-theme="danger" data-sender="BWATTSC_Trina_Payne" data-partner="BWATTSC_Tanea_Varner" data-room="room-8#BWATTSC_Trina_Paynetaneavarner" data-avatar="https://ui-avatars.com/api/?name=Elena+Patel&background=dd4b39&color=fff" data-partner-avatar="https://ui-avatars.com/api/?name=Noah+Brooks&background=f39c12&color=fff">
+                <div class="box-header with-border">
+                    <h3 class="box-title"><span class="online-dot"></span>BWATTSC_Trina_Payne</h3>
+                    <div class="box-tools pull-right">
+                        <span data-toggle="tooltip" title="0 New Messages" class="badge bg-red msg-badge">0</span>
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Minimize">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="chat-pane-toggle" data-toggle="tooltip" title="Contacts">
+                            <i class="fa fa-comments"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove" data-toggle="tooltip" title="Close">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div class="direct-chat-messages">
+                        <div class="direct-chat-msg right">
+                            <div class="direct-chat-info clearfix">
+                                <span class="direct-chat-name pull-right">BWATTSC_Trina_Payne</span>
+                                <span class="direct-chat-timestamp pull-left">...</span>
+                            </div>
+                            <img class="direct-chat-img" src="https://ui-avatars.com/api/?name=Elena+Patel&background=dd4b39&color=fff" alt="Elena Patel">
+                            <div class="direct-chat-text">...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
+<script src="https://netdna.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
+<script>
+(function () {
+    // Enable Bootstrap tooltips
+    $('[data-toggle="tooltip"]').tooltip();
+
+    // Cross-tab & same-page live messaging via BroadcastChannel (fallback to localStorage)
+    var channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("direct_chat_live_channel") : null;
+
+    function formatTime() {
+        var now = new Date();
+        return "Today " + now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).toLowerCase();
+    }
+
+    function escapeHtml(text) {
+        return $("<div>").text(text).html();
+    }
+
+    function appendMessage($box, payload, isSelf) {
+        var $messages = $box.find(".direct-chat-messages");
+        var timeStr = payload.timestamp || formatTime();
+        var alignClass = isSelf ? " right" : "";
+        var namePull = isSelf ? "pull-right" : "pull-left";
+        var timePull = isSelf ? "pull-left" : "pull-right";
+
+        var html =
+            '<div class="direct-chat-msg' + alignClass + '">' +
+                '<div class="direct-chat-info clearfix">' +
+                    '<span class="direct-chat-name ' + namePull + '">' + escapeHtml(payload.sender) + '</span>' +
+                    '<span class="direct-chat-timestamp ' + timePull + '">' + escapeHtml(timeStr) + '</span>' +
+                '</div>' +
+                '<img class="direct-chat-img" src="' + escapeHtml(payload.avatar) + '" alt="' + escapeHtml(payload.sender) + '">' +
+                '<div class="direct-chat-text">' + escapeHtml(payload.text) + '</div>' +
+            '</div>';
+
+        $messages.append(html);
+        $messages.scrollTop($messages[0].scrollHeight);
+
+        // Update unread badge if minimized or incoming message
+        if (!isSelf && $box.hasClass("collapsed-box")) {
+            var $badge = $box.find(".msg-badge");
+            var count = parseInt($badge.text(), 10) || 0;
+            count += 1;
+            $badge.text(count).attr("data-original-title", count + " New Message" + (count === 1 ? "" : "s"));
+        }
+    }
+
+    function deliverMessage(payload, originBox) {
+        $(".direct-chat").each(function () {
+            var $box = $(this);
+            if ($box.attr("data-room") !== payload.room) return;
+            var isSameBox = originBox && this === originBox[0];
+            var isSelf = isSameBox || ($box.attr("data-sender") === payload.sender && !originBox);
+            if (!isSameBox) {
+                appendMessage($box, payload, isSelf);
+            }
+        });
+    }
+
+    // Listen for messages from other browser tabs
+    if (channel) {
+        channel.onmessage = function (event) {
+            if (event.data && event.data.type === "chat_message") {
+                deliverMessage(event.data.payload, null);
+            }
+        };
+    }
+
+    // 1. Handle Sending Messages
+    $(document).on("submit", ".chat-form", function (e) {
+        e.preventDefault();
+        var $form = $(this);
+        var $input = $form.find(".chat-input");
+        var text = $.trim($input.val());
+        if (!text) return;
+
+        var $box = $form.closest(".direct-chat");
+        var payload = {
+            room: $box.attr("data-room"),
+            sender: $box.attr("data-sender"),
+            avatar: $box.attr("data-avatar"),
+            text: text,
+            timestamp: formatTime()
+        };
+
+        // Append immediately to sender's own box
+        appendMessage($box, payload, true);
+
+        // Deliver immediately to the paired user's chat window on this page
+        deliverMessage(payload, $box);
+
+        // Broadcast to any other open browser tabs
+        if (channel) {
+            channel.postMessage({ type: "chat_message", payload: payload });
+        }
+
+        $input.val("").focus();
+    });
+
+    // 2. Minimize / Expand (Collapse) button
+    $(document).on("click", '[data-widget="collapse"]', function () {
+        var $btn = $(this);
+        var $box = $btn.closest(".box");
+        var $icon = $btn.find("i");
+
+        if ($box.hasClass("collapsed-box")) {
+            $box.removeClass("collapsed-box");
+            $icon.removeClass("fa-plus").addClass("fa-minus");
+            $btn.attr("data-original-title", "Minimize").tooltip("hide");
+            // Reset unread badge on expand
+            $box.find(".msg-badge").text("0").attr("data-original-title", "0 New Messages");
+        } else {
+            $box.addClass("collapsed-box");
+            $icon.removeClass("fa-minus").addClass("fa-plus");
+            $btn.attr("data-original-title", "Expand").tooltip("hide");
+        }
+    });
+
+    // 3. Contacts Pane Toggle button
+    $(document).on("click", '[data-widget="chat-pane-toggle"]', function () {
+        var $box = $(this).closest(".direct-chat");
+        if ($box.hasClass("collapsed-box")) {
+            $box.removeClass("collapsed-box");
+            $box.find('[data-widget="collapse"] i').removeClass("fa-plus").addClass("fa-minus");
+        }
+        $box.toggleClass("direct-chat-contacts-open");
+    });
+
+    // 4. Close (Remove) button
+    $(document).on("click", '[data-widget="remove"]', function () {
+        var $col = $(this).closest(".chat-col");
+        $col.fadeOut(200, function () {
+            $("#restore-all-btn").show();
+        });
+    });
+
+    // Restore closed chat boxes
+    $("#restore-all-btn").on("click", function () {
+        $(".chat-col").fadeIn(200);
+        $(this).hide();
+    });
+
+    // 5. Switch contact/room inside contacts pane
+    $(document).on("click", ".switch-contact", function (e) {
+        e.preventDefault();
+        var $link = $(this);
+        var $box = $link.closest(".direct-chat");
+        var newRoom = $link.attr("data-room");
+        var newPartner = $link.attr("data-name");
+
+        $box.attr("data-room", newRoom);
+        $box.attr("data-partner", newPartner);
+        $box.removeClass("direct-chat-contacts-open");
+    });
+})();
+</script>
+</body>
+</html>
