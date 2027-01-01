@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Page Title</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" src="./blacc_body.css">
+    <link rel="stylesheet" src="./Format_Web.css">
+    <link rel="stylesheet" src="./BLACC_Internet_Search.css">
+<style>
+div.gallery {
+  border: 1px solid #ccc;
+}
+
+div.gallery:hover {
+  border: 1px solid #777;
+}
+
+div.gallery img {
+  width: 100%;
+  height: auto;
+}
+
+div.desc {
+  padding: 15px;
+  text-align: center;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.responsive {
+  padding: 0 6px;
+  float: left;
+  width: 24.99999%;
+}
+
+.row {
+  display: -ms-flexbox; /* IE10 */
+  display: flex;
+  -ms-flex-wrap: wrap; /* IE10 */
+  flex-wrap: wrap;
+  padding: 0 4px;
+}
+
+/* Create four equal columns that sits next to each other */
+.column {
+  -ms-flex: 25%; /* IE10 */
+  flex: 25%;
+  max-width: 25%;
+  padding: 0 4px;
+}
+
+.column img {
+  margin-top: 8px;
+  vertical-align: middle;
+  width: 100%;
+}
+
+/* Responsive layout - makes a two column-layout instead of four columns */
+@media screen and (max-width: 800px) {
+  .column {
+    -ms-flex: 50%;
+    flex: 50%;
+    max-width: 50%;
+  }
+}
+    
+
+@media only screen and (max-width: 700px) {
+  .responsive {
+    width: 49.99999%;
+    margin: 6px 0;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .responsive {
+    width: 100%;
+  }
+}
+
+.clearfix:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+</style>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+/* Style the body */
+body {
+  font-family: Times, Helvetica, Georgia;
+    
+  margin: 0;
+  background:  linear-gradient(135deg,  #111b2b,  #9da4ad);
+}
+
+/* Header/logo Title */
+.header {
+    margin-top: 50px;
+  padding: 80px;
+  text-align: center;
+  background:  linear-gradient(215deg,  #111b2b,  #9da4ad);
+  color: #111b2b;
+    height: 800px;
+   border-shadow: 0 0 0 white;
+   border: solid 4px white;
+
+}
+
+/* Increase the font size of the heading */
+.header h1 {
+  font-size: 180px;
+    text-shadow: 10px 10px 10px white;
+}
+
+/* Sticky navbar - toggles between relative and fixed, depending on the scroll position. It is positioned relative until a given offset position is met in the viewport - then it "sticks" in place (like position:fixed). The sticky value is not supported in IE or Edge 15 and earlier versions. However, for these versions the navbar will inherit default position */
+.navbar {
+  overflow: hidden;
+  background:  linear-gradient(265deg, #000000,  #111b2b);
+  position: sticky;
+  position: -webkit-sticky;
+  top: 0;
+    height: 70px;
+    border: 
+}
+
+/* Style the navigation bar links */
+.navbar a {
+  float: left;
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 40px;
+  text-decoration: none;
+    height: 60px;
+}
+
+
+/* Right-aligned link */
+.navbar a.right {
+  float: right;
+}
+
+/* Change color on hover */
+.navbar a:hover {
+  background-color: silver;
+  color: black;
+}
+
+/* Active/current link */
+.navbar a.active {
+  background-color: grey;
+  color: white;
+}
+
+/* Column container */
+.row {  
+  display: -ms-flexbox; /* IE10 */
+  display: flex;
+  -ms-flex-wrap: wrap; /* IE10 */
+  flex-wrap: wrap;
+}
+
+/* Create two unequal columns that sits next to each other */
+/* Sidebar/left column */
+.side {
+  -ms-flex: 30%; /* IE10 */
+  flex: 30%;
+  background:  grey;
+  padding: 50px;
+}
+
+/* Main column */
+.main {   
+  -ms-flex: 70%; /* IE10 */
+  flex: 70%;
+  background:  linear-gradient(135deg,  #111b2b,  #9da4ad);
+  padding: 50px;
+}
+
+/* Fake image, just for this example */
+.fakeimg {
+  background-color: darkgrey;
+  width: 100%;
+  padding: 20px;
+}
+
+/* Footer */
+.footer {
+  padding: 20px;
+  text-align: center;
+  background:  linear-gradient(135deg,  #111b2b,  #9da4ad);
+}
+
+/* Responsive layout - when the screen is less than 700px wide, make the two columns stack on top of each other instead of next to each other */
+@media screen and (max-width: 700px) {
+  .row {   
+    flex-direction: column;
+  }
+}
+
+/* Responsive layout - when the screen is less than 400px wide, make the navigation links stack on top of each other instead of next to each other */
+@media screen and (max-width: 400px) {
+  .navbar a {
+    float: none;
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="header" style="background-image: url('./862551442_122131960490984223_4788766139801805768_n.jpg'); width: 1400px; margin-left: 200px; background-color: #9da4ad;">
+  <h1>Austin Angels Studio</h1>
+</div>
+
+<div class="navbar">
+  <a href="./Website.html" target="_self" class="active" >Home</a>
+  <a href="./About.html" target="_self" >About</a>
+  <a href="./Shop.html" target="_self" >Shop</a>
+  <a href="./Studio.html" target="_self" class="right">Studio</a>
+</div>
+
+<div class="row">
+<!-- Photo Grid -->
+<div class="responsive"  style="
+  background:  linear-gradient(135deg,  #ffffff,  #ffffff80);">
+  <div class="gallery">
+    <a target="_blank" href="./749231892_122119810160984223_7900831781145667381_n.jpg">
+      <img src="./749231892_122119810160984223_7900831781145667381_n.jpg" alt="Mountains" width="900" height="400">
+    </a>
+    <div class="desc">Add a description of the image here</div>
+  </div>
+</div>
+
+<div class="clearfix"></div>
+
+<!-- Photo Grid -->
+<div class="responsive" style="
+  background:  linear-gradient(135deg,  #ffffff,  #000000);">
+  <div class="gallery">
+    <a target="_blank" href="./980842259_122137362542984223_5663745409009266363_n.jpg">
+      <img src="./980842259_122137362542984223_5663745409009266363_n.jpg" alt="Mountains" width="500" height="400">
+    </a>
+    <div class="desc" style="color: white; font-size:27px">CrazeOsama | Bipolar Mixtape</div>
+  </div>
+  </div>
+</div>
+
+<div class="clearfix"></div>
+
+
+    
+<!-- Photo Grid -->
+<div class="responsive"  style="
+  background:  linear-gradient(135deg,  #00000080,  #000000);">
+  <div class="gallery">
+    <a target="_blank" href="./749231892_122119810160984223_7900831781145667381_n.jpg">
+      <img src="./749231892_122119810160984223_7900831781145667381_n.jpg" alt="Mountains" width="500" height="400">
+    </a>
+    <div class="desc" style="color: white; font-size:27px">Austin Angels</div>
+  </div>
+</div>
+
+<div class="clearfix"></div>
+
+
+    
+<!-- Photo Grid -->
+<div class="responsive" style="background-color: #000000">
+  <div class="gallery">
+    <a target="_blank" href="./Photos/white_camo.jpg">
+      <img src="./Photos/Clothes/1.jpg" alt="Mountains" style="width: 200px; height: 470px;">
+      <img src="./Photos/Clothes/white_camo.jpg" alt="Mountains" style="width: 200px; height: 470px; margin-left: 50px;">
+    </a>
+    <div class="desc" style="color: white; font-size:27px">Austin Angels</div>
+  </div>
+</div>
+
+<div class="clearfix"></div>
+
+  </div>
+
+
+    
+  <div class="main">
+    <h2>TITLE HEADING</h2>
+    <h5>Title description, Dec 7, 2017</h5>
+    <div class="fakeimg" style="height:400px;"><img src="./home_product.jpg"  style="height:400px;width: 1450px;"></div>
+    <p>Some text..</p>
+    <p>Sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+    <br>
+    <h2>TITLE HEADING</h2>
+    <h5>Title description, Sep 2, 2017</h5>
+    <div class="fakeimg" style="height:200px;">Image</div>
+    <p>Some text..</p>
+    <p>Sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+  </div>
+</div>
+
+<div class="footer">
+  <h2>Footer</h2>
+</div>
+
+</body>
+</html>

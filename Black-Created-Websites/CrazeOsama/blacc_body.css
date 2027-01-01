@@ -1,0 +1,873 @@
+
+body {
+    padding-left: 0em;
+    font-family: Georgia, "Times New Roman", Times, serif, "Open Sans", sans-serif, "Imprint MT Shadow";
+	}
+
+	    html, body, h1, h2, h3, h4, h5 {font-family: Georgia, "Times New Roman", Times, serif, "Open Sans", sans-serif}
+
+
+ 
+.lileft {
+  float: right;
+}
+.liright {
+  float: right;
+}
+
+.resetbtn {
+  --bg-page: #7c7e09;
+  --accent-text: #FFFFFF;
+  --accent-button: #10416d;
+  --accent-highlight: #7c7e09;
+  --accent-icon: #10416d;
+  --accent-sidenav: #7c7e09;
+  --accent-secondary: #10416d;
+  --accent-container: #10416d;
+  --accent-searchbar: #7c7e09;
+}
+    	
+.dark-mode {
+  
+  --bg-page: black;
+  --accent-text: white;
+  --accent-button: red;
+  --accent-highlight: blue;
+  --accent-icon: white;
+  --accent-sidenav: blue;
+  --accent-secondary: #FF0000;
+  --accent-container: black;
+  --accent-searchbar: #FF000080;
+        }
+    
+    	
+.green-goblin {
+  
+  --bg-page: black;
+  --accent-text: red;
+  --accent-button: green;
+  --accent-highlight: green;
+  --accent-icon: green;
+  --accent-sidenav: black;
+  --accent-secondary: black;
+  --accent-container: black;
+  --accent-searchbar: black;
+        }
+    
+    
+    	
+.mario {
+  
+  --bg-page: yellow;
+  --accent-text: white;
+  --accent-button: brown;
+  --accent-highlight: white;
+  --accent-icon: white;
+  --accent-sidenav: red;
+  --accent-secondary: brown;
+  --accent-container: red;
+  --accent-searchbar: red;
+        }
+    
+    	
+.mob-psycho {
+  
+  --bg-page: red;
+  --accent-text: #FFFFFF;
+  --accent-button: #D4AF37;
+  --accent-highlight: #d4af37;
+  --accent-icon: #ff153f;
+  --accent-sidenav: #4d4dff;
+  --accent-secondary: #d4af37;
+  --accent-container:  #00000080;
+  --accent-searchbar: grey;
+        }
+    	
+.cheetos {
+  
+  --bg-page: red;
+  --accent-text: yellow;
+  --accent-button: black;
+  --accent-highlight: yellow;
+  --accent-icon: black;
+  --accent-sidenav: red;
+  --accent-secondary: yellow;
+  --accent-container:  orange;
+  --accent-searchbar: red;
+        }
+    
+    	
+.lacc {
+  
+  --bg-page: white;
+  --accent-text: white;
+  --accent-button: white;
+  --accent-highlight: white;
+  --accent-icon: white;
+  --accent-sidenav: red;
+  --accent-secondary: blue;
+  --accent-container:  blue;
+  --accent-searchbar: red;
+        }
+    
+    	
+.black-power {
+  
+  --bg-page: black;
+  --accent-text: white;
+  --accent-button: black;
+  --accent-highlight: white;
+  --accent-icon: black;
+  --accent-sidenav: black;
+  --accent-secondary: white;
+  --accent-container:  #00000080;
+  --accent-searchbar: black;
+        }
+    
+    
+    	
+.money {
+  
+  --bg-page: white;
+  --accent-text: white;
+  --accent-button: green;
+  --accent-highlight: white;
+  --accent-icon: black;
+  --accent-sidenav: black;
+  --accent-secondary: white;
+  --accent-container:  #7b9a6d;
+  --accent-searchbar: black;
+        }
+    
+    
+    	
+.bcwattsc {
+  
+  --bg-page: #a7e0b8;
+  --accent-text: #000000;
+  --accent-button: #369f5580;
+  --accent-highlight: #6cd46c80;
+  --accent-icon: #2d8447;
+  --accent-sidenav: #30a630;
+  --accent-secondary: #246a39;
+  --accent-container:  #5fc87e;
+  --accent-searchbar: #12351c;
+        }
+    
+    	
+.forestemeraldwht {
+  
+  --bg-page: #19bd33;
+  --accent-text: #FFFFFF;
+  --accent-button: #159d2a80;
+  --accent-highlight: #107e2280;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #083f11;
+  --accent-secondary: #16a52d;
+  --accent-container:  #1ddc3c;
+  --accent-searchbar: #16a52d;
+        }
+    
+    
+    	
+.forestemeraldblk {
+  
+  --bg-page: #97f1a5;
+  --accent-text: #00000080;
+  --accent-button: #58e86F80;
+  --accent-highlight: #39e45480;
+  --accent-icon: #000000;
+  --accent-sidenav: #19bd33;
+  --accent-secondary: #16a52d;
+  --accent-container:  #1ddc3c;
+  --accent-searchbar: #16a52d;
+        }
+    
+    
+    	
+.emeraldwht {
+  
+  --bg-page: #2ea75f;
+  --accent-text: #FFFFFF;
+  --accent-button: #268b4f80;
+  --accent-highlight: #1f6f3f80;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #0f371f;
+  --accent-secondary: #9ee4ba;
+  --accent-container:  #36c36e;
+  --accent-searchbar: #9ee4ba;
+        }
+    
+    
+    	
+.emeraldblk {
+  
+  --bg-page: #a3e5bd;
+  --accent-text: #000000;
+  --accent-button: #87dda980;
+  --accent-highlight: #6bd59580;
+  --accent-icon: #000000;
+  --accent-sidenav: #36c36e;
+  --accent-secondary: #9ee4ba;
+  --accent-container:  #2ea75f;
+  --accent-searchbar: #9ee4ba;
+        }
+    
+    
+    	
+.darkforestblk {
+  
+  --bg-page: #a4e4a4;
+  --accent-text: #000000;
+  --accent-button: #88dc8880;
+  --accent-highlight: #6cd46c80;
+  --accent-icon: #000000;
+  --accent-sidenav: #38c138;
+  --accent-secondary: #1f6b1f;
+  --accent-container:  #30a630;
+  --accent-searchbar: #1f6b1f;
+        }
+    
+    
+    	
+.darkforestwht {
+  
+  --bg-page: #30a630;
+  --accent-text: #FFFFFF;
+  --accent-button: #288a2880;
+  --accent-highlight: #206e2080;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #103710;
+  --accent-secondary: #1f6b1f;
+  --accent-container:  #38c138;
+  --accent-searchbar: #1f6b1f;
+        }
+    
+    
+    	
+.darkemeraldblk {
+  
+  --bg-page: #a7e0b8;
+  --accent-text: #000000;
+  --accent-button: #8dd7a380;
+  --accent-highlight: #72ce8d80;
+  --accent-icon: #000000;
+  --accent-sidenav: #3fb963;
+  --accent-secondary: #5fc87e;
+  --accent-container:  #369f55;
+  --accent-searchbar: #5fc87e;
+        }
+    
+    
+.darkemeraldwht {
+  
+  --bg-page: #369f55;
+  --accent-text: #FFFFFF;
+  --accent-button: #2d844780;
+  --accent-highlight: #246a3980;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #12351c;
+  --accent-secondary: #5fc87e;
+  --accent-container:  #3fb963;
+  --accent-searchbar: #5fc87e;
+        }
+    
+    
+.lightforestblk {
+  
+  --bg-page: #a8e0ab;
+  --accent-text: #000000;
+  --accent-button: #8dd79180;
+  --accent-highlight: #73cd7880;
+  --accent-icon: #000000;
+  --accent-sidenav: #41b847;
+  --accent-secondary: #8bd68f;
+  --accent-container:  #379e3d;
+  --accent-searchbar: #8bd68f;
+        }
+    
+    
+    	
+.lightforestwht {
+  
+  --bg-page: #379e3d;
+  --accent-text: #FFFFFF;
+  --accent-button: #2e833380;
+  --accent-highlight: #25692880;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #123414;
+  --accent-secondary: #8bd68f;
+  --accent-container:  #41b847;
+  --accent-searchbar: #8bd68f;
+        }
+    
+    
+    	
+.orangeblk {
+  
+  --bg-page: #ffba89;
+  --accent-text: #000000;
+  --accent-button: #ffa56680;
+  --accent-highlight: #ff904280;
+  --accent-icon: #000000;
+  --accent-sidenav: #f96700;
+  --accent-secondary: #db5b00;
+  --accent-container:  #d65900;
+  --accent-searchbar: #db5b00;
+        }
+    
+    
+    	
+.orangewht {
+  
+  --bg-page: #d65900;
+  --accent-text: #FFFFFF;
+  --accent-button: #624a0080;
+  --accent-highlight: #8e3b0080;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #471d00;
+  --accent-secondary: #db5b00;
+  --accent-container:  #f96700;
+  --accent-searchbar: #db5b00;
+        }
+    
+    
+    	
+.goldblk {
+  
+  --bg-page: #fcd98b;
+  --accent-text: #000000;
+  --accent-button: #fcce6880;
+  --accent-highlight: #fbc24580;
+  --accent-icon: #000000;
+  --accent-sidenav: #f5a904;
+  --accent-secondary: #fcc856;
+  --accent-container:  #d29103;
+  --accent-searchbar: #fcc856;
+        }
+    
+    
+    	
+.goldwht {
+  
+  --bg-page: #d29103;
+  --accent-text: #FFFFFF;
+  --accent-button: #af790380;
+  --accent-highlight: #8c610280;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #463001;
+  --accent-secondary: #fcc856;
+  --accent-container:  #f5a904;
+  --accent-searchbar: #fcc856;
+        }
+    
+    
+    	
+.darkgreenblk {
+  
+  --bg-page: #b2d9af;
+  --accent-text: #000000;
+  --accent-button: #9bcd9780;
+  --accent-highlight: #84c27f80;
+  --accent-icon: #000000;
+  --accent-sidenav: #57a950;
+  --accent-secondary: #8ec789;
+  --accent-container:  #4b9144;
+  --accent-searchbar: #8ec789;
+        }
+    
+    
+    	
+.darkgreenwht {
+  
+  --bg-page: #4b9144;
+  --accent-text: #FFFFFF;
+  --accent-button: #3e793980;
+  --accent-highlight: #32602d80;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #193016;
+  --accent-secondary: #8ec789;
+  --accent-container:  #57a950;
+  --accent-searchbar: #8ec789;
+        }
+    
+    
+    	
+.lightgreenblk {
+  
+  --bg-page: #92ff89;
+  --accent-text: #000000;
+  --accent-button: #72ff6680;
+  --accent-highlight: #51ff4280;
+  --accent-icon: #000000;
+  --accent-sidenav: #13f900;
+  --accent-secondary: #097200;
+  --accent-container:  #10d600;
+  --accent-searchbar: #097200;
+        }
+    
+    
+    	
+.lightgreenwht {
+  
+  --bg-page: #0eb200;
+  --accent-text: #FFFFFF;
+  --accent-button: #0b8e0080;
+  --accent-highlight: #086b0080;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #10d600;
+  --accent-secondary: #097200;
+  --accent-container:  #13f900;
+  --accent-searchbar: #097200;
+        }
+    
+    
+    	
+.lightemeraldblk {
+  
+  --bg-page: #89ffc4;
+  --accent-text: #000000;
+  --accent-button: #66ffb280;
+  --accent-highlight: #42ffa080;
+  --accent-icon: #000000;
+  --accent-sidenav: #00f97e;
+  --accent-secondary: #00c462;
+  --accent-container:  #00d66b;
+  --accent-searchbar: #00c462;
+        }
+    
+    
+    	
+.lightemeraldwht {
+  
+  --bg-page: #00d66b;
+  --accent-text: #FFFFFF;
+  --accent-button: #00b25980;
+  --accent-highlight: #008e4780;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #004723;
+  --accent-secondary: #00c462;
+  --accent-container:  #00f97e;
+  --accent-searchbar: #00c462;
+        }
+    
+    
+    	
+.fallgreenblk {
+  
+  --bg-page: #e1e1a7;
+  --accent-text: #000000;
+  --accent-button: #d8d88c80;
+  --accent-highlight: #cfcf7280;
+  --accent-icon: #000000;
+  --accent-sidenav: #baba3f;
+  --accent-secondary: #eaeac1;
+  --accent-container:  #a0a036;
+  --accent-searchbar: #eaeac1;
+        }
+    
+    
+    	
+.fallgreenwht {
+  
+  --bg-page: #a0a036;
+  --accent-text: #FFFFFF;
+  --accent-button: #85852d80;
+  --accent-highlight: #6a6a2480;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #353512;
+  --accent-secondary: #eaeac1;
+  --accent-container:  #baba3f;
+  --accent-searchbar: #eaeac1;
+        }
+    
+    
+    	
+.falltreecreamblk {
+  
+  --bg-page: #d7ddaa;
+  --accent-text: #000000;
+  --accent-button: #cbd39180;
+  --accent-highlight: #bfc97780;
+  --accent-icon: #000000;
+  --accent-sidenav: #a5b346;
+  --accent-secondary: #575e25;
+  --accent-container:  #8e993c;
+  --accent-searchbar: #575e25;
+        }
+    
+    
+    	
+.falltreecreamwht {
+  
+  --bg-page: #8e993c;
+  --accent-text: #FFFFFF;
+  --accent-button: #76803280;
+  --accent-highlight: #5e662880;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #2f3314;
+  --accent-secondary: #575e25;
+  --accent-container:  #a5b346;
+  --accent-searchbar: #575e25;
+        }
+    
+    
+    	
+.fallorangeblk {
+  
+  --bg-page: #fbbe8d;
+  --accent-text: #000000;
+  --accent-button: #faab6a80;
+  --accent-highlight: #f8974880;
+  --accent-icon: #000000   ;
+  --accent-sidenav: #f17007;
+  --accent-secondary: #b65506;
+  --accent-container:  #cf6006;
+  --accent-searchbar: #b65506;
+        }
+    
+    
+    	
+.fallorangewht {
+  
+  --bg-page: #cf6006;
+  --accent-text: #FFFFFF;
+  --accent-button: #ac500580;
+  --accent-highlight: #8a400480;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #452002;
+  --accent-secondary: #b65506;
+  --accent-container:  #f17007;
+  --accent-searchbar: #b65506;
+        }
+    
+    
+    	
+.fallcreamblk {
+  
+  --bg-page: #f0c898;
+  --accent-text: #000000;
+  --accent-button: #ebb77980;
+  --accent-highlight: #e7a65980;
+  --accent-icon: #000000;
+  --accent-sidenav: #da851f;
+  --accent-secondary: #c3771c;
+  --accent-container:  #bb721a;
+  --accent-searchbar: #c3771c;
+        }
+    
+    
+    	
+.fallcreamwht {
+  
+  --bg-page: #bb721a;
+  --accent-text: #FFFFFF;
+  --accent-button: #9c5f1680;
+  --accent-highlight: #7c4c1180;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #3e2608;
+  --accent-secondary: #c3771c;
+  --accent-container:  #da851f;
+  --accent-searchbar: #c3771c;
+        }
+    
+    
+    	
+.palmleafblk {
+  
+  --bg-page: #ade7a0;
+  --accent-text: #000000;
+  --accent-button: #95e08480;
+  --accent-highlight: #7cd96780;
+  --accent-icon: #000000;
+  --accent-sidenav: #4dc831;
+  --accent-secondary: #194110;
+  --accent-container:  #42ab2a;
+  --accent-searchbar: #194110;
+        }
+    
+    
+    	
+.palmleafwht {
+  
+  --bg-page: #42ab2a;
+  --accent-text: #FFFFFF;
+  --accent-button: #378f2380;
+  --accent-highlight: #2c721c80;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #16390e;
+  --accent-secondary: #194110;
+  --accent-container:  #4dc831;
+  --accent-searchbar: #194110;
+        }
+    
+    
+    	
+.tealblk {
+  
+  --bg-page: #9aedd6;
+  --accent-text: #000000;
+  --accent-button: #7ce8ca80;
+  --accent-highlight: #5de3be80;
+  --accent-icon: #000000;
+  --accent-sidenav: #24d5a4;
+  --accent-secondary: #11644d;
+  --accent-container:  #1fb78c;
+  --accent-searchbar: #11644d;
+        }
+    
+    
+    	
+.tealwht {
+  
+  --bg-page: #1fb78c;
+  --accent-text: #FFFFFF;
+  --accent-button: #19987580;
+  --accent-highlight: #147a5d80;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #0a3d2e;
+  --accent-secondary: #11644d;
+  --accent-container:  #24d5a4;
+  --accent-searchbar: #11644d;
+        }
+    
+    
+    	
+.twotone1 {
+  --bg-page: #fe374d;
+  --accent-text: #FFFFFF;
+  --accent-button: #7baf8380;
+  --accent-highlight: #fe374d80;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #7baf83;
+  --accent-secondary: #7baf83;
+  --accent-container:  #7baf83;
+  --accent-searchbar: #fe374d;
+        }
+    
+    
+    	
+.twotone2 {
+  --bg-page:  #47383c;
+  --accent-text: #FFFFFF;
+  --accent-button: #59e2d580;
+  --accent-highlight: #59e2d580;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #47383c;
+  --accent-secondary: #59e2d5;
+  --accent-container: #47383c;
+  --accent-searchbar: #59e2d5;
+        }
+    
+    
+    	
+.twotone3 {
+  
+  --bg-page: #36200e;
+  --accent-text: #FFFFFF;
+  --accent-button: #393e4f80;
+  --accent-highlight: #393e4f80;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #36200e;
+  --accent-secondary: #393e4f;
+  --accent-container: #36200e;
+  --accent-searchbar: #393e4f;
+        }
+    
+    
+    	
+.twotone4 {
+  
+  --bg-page: #7c7e09;
+  --accent-text: #FFFFFF;
+  --accent-button: #10416d80;
+  --accent-highlight: #7c7e0980;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #7c7e09;
+  --accent-secondary: #10416d;
+  --accent-container: #10416d;
+  --accent-searchbar: #7c7e09;
+        }
+    
+    
+    	
+.twotone5 {
+  
+  --bg-page: #1cf43b;
+  --accent-text: #FFFFFF;
+  --accent-button: #6af98280;
+  --accent-highlight: #1cf43b80;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #6af982;
+  --accent-secondary: #1cf43b;
+  --accent-container: #6af982;
+  --accent-searchbar: #6af982;
+        }
+    
+    
+    	
+.twotone6 {
+  
+  --bg-page:  #c6a1f1;
+  --accent-text: #FFFFFF;
+  --accent-button: #d421cc80;
+  --accent-highlight: #c6a1f180;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #d421cc;
+  --accent-secondary: #c6a1f1;
+  --accent-container: #d421cc;
+  --accent-searchbar: #c6a1f1;
+        }
+    
+    
+    	
+.twotone7 {
+  
+  --bg-page: #0da8f3;
+  --accent-text: #FFFFFF;
+  --accent-button: #8ccbe480;
+  --accent-highlight: #0da8f380;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #0da8f3;
+  --accent-secondary: #8ccbe4;
+  --accent-container: #8ccbe4;
+  --accent-searchbar: #0da8f3;
+        }
+    
+    
+    	
+.steelers {
+  
+  --bg-page: yellow;
+  --accent-text: #FFFFFF;
+  --accent-button: #00000080;
+  --accent-highlight: #FFFFFF80;
+  --accent-icon: yellow;
+  --accent-sidenav: yellow;
+  --accent-secondary: #000000;
+  --accent-container:  #00000080;
+  --accent-searchbar: yellow;
+        }
+    
+      
+.ceruleanwht {
+  --bg-page: #FFFFFF;
+  --accent-text: #000000;
+  --accent-button: #9BB7D480;
+  --accent-highlight: #9BB7D480;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #9BB7D4;
+  --accent-secondary: #9BB7D480;
+  --accent-container:  #FFFFFF;
+  --accent-searchbar: #9BB7D480;
+    
+}
+  
+  
+  .peachfuzzwht
+{
+  --bg-page: #FFFFFF;
+  --accent-text: #000000;
+  --accent-button: #FFBE9880;
+  --accent-highlight: #FFBE9880;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #FFBE98;
+  --accent-secondary: #FFBE9880;
+  --accent-container:  #FFFFFF;
+  --accent-searchbar: #FFBE9880;
+    
+}
+
+.marigoldwht
+{  
+  --bg-page: #FFFFFF;
+  --accent-text: #000000;
+  --accent-button: #FDAC5380;
+  --accent-highlight: #FDAC5380;
+  --accent-icon: #FFFFFF;
+  --accent-sidenav: #FDAC53;
+  --accent-secondary: #FDAC5380;
+  --accent-container:  #FFFFFF;
+  --accent-searchbar: #FDAC5380;  
+}
+
+	      
+.ceruleanblk {
+  --bg-page: #000000;
+  --accent-text: #000000;
+  --accent-button: #9BB7D480;
+  --accent-highlight: #9BB7D480;
+  --accent-icon: #000000;
+  --accent-sidenav: #9BB7D4;
+  --accent-secondary: #9BB7D480;
+  --accent-container:  #00000080;
+  --accent-searchbar: #9BB7D480;
+    
+}
+  
+  
+  .peachfuzzblk
+{
+  --bg-page: #000000;
+  --accent-text: #000000;
+  --accent-button: #FFBE9880;
+  --accent-highlight: #FFBE9880;
+  --accent-icon: #000000;
+  --accent-sidenav: #FFBE98;
+  --accent-secondary: #FFBE9880;
+  --accent-container:  #00000080;
+  --accent-searchbar: #FFBE9880;
+    
+}
+
+.marigoldblk
+{  
+  --bg-page: #000000;
+  --accent-text: #000000;
+  --accent-button: #FDAC5380;
+  --accent-highlight: #FDAC5380;
+  --accent-icon: #000000;
+  --accent-sidenav: #FDAC53;
+  --accent-secondary: #FDAC5380;
+  --accent-container:  #00000080;
+  --accent-searchbar: #FDAC5380;  
+}
+
+p { color: var(--accent-text);
+}
+	
+img {
+  border: 1px solid black;
+  border-radius: 4px;
+  padding: 5px;
+  width: 150px;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  width: 200px;
+  background-color: #f1f1f1;
+}
+
+li a {
+  display: block;
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  background-color: black;
+}
+
+/* Change the link color on hover */
+li a:hover {
+  background-color: black;
+  color: white;
+}
+
+/* Change the link color on hover */
+button:hover {
+  background-color: black;
+  color: white;
+}
+
